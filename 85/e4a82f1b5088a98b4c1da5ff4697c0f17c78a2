@@ -1,0 +1,11 @@
+src/adapters/anthropic.ts
+  s_756fbeba30d7e9::t_185325c932c4d4 472
+  s_890631050871a3::t_f0dd988e21da97 929,931,939,941,954
+  s_756fbeba30d7e9::t_d2410342b056aa 475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "85e4a82f1b5088a98b4c1da5ff4697c0f17c78a2",
+  "prompts": {}
+}
