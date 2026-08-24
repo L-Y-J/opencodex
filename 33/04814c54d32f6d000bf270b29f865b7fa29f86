@@ -1,0 +1,19 @@
+tests/anthropic-reasoning.test.ts
+  s_756fbeba30d7e9::t_903f31470abdcb 60-64,283-285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "3304814c54d32f6d000bf270b29f865b7fa29f86",
+  "prompts": {},
+  "sessions": {
+    "s_756fbeba30d7e9": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a03368-761c-7241-a36c-a89c4187c48e",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}
