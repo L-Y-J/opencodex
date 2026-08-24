@@ -1,0 +1,20 @@
+src/adapters/anthropic.ts
+  s_756fbeba30d7e9::t_d2410342b056aa 476
+  s_756fbeba30d7e9::t_185325c932c4d4 473
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "ffb2cbc06875706513b79c6f9582fb85bcc3eac1",
+  "prompts": {},
+  "sessions": {
+    "s_756fbeba30d7e9": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a03368-761c-7241-a36c-a89c4187c48e",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}
