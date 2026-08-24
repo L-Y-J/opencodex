@@ -1,0 +1,21 @@
+tests/anthropic-reasoning.test.ts
+  s_890631050871a3::t_45ad807a8bfdb3 43-64
+src/adapters/anthropic.ts
+  s_890631050871a3::t_f0dd988e21da97 30,517-521,938-939,941,948,950,963
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "01660997f6dca25196cf7e9e19312171a51fdca9",
+  "prompts": {},
+  "sessions": {
+    "s_890631050871a3": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a03183-420e-7c1e-9b21-3f0beb908bd8",
+        "model": "GPT-5.5-joybuilder"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}
