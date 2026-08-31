@@ -1,0 +1,25 @@
+src/server/responses-undeclared-tool-guard.ts
+  s_7697fb5e3ced65::t_bdf3e1a8806b5d 1,205-206
+src/bridge.ts
+  s_7697fb5e3ced65::t_306254654c5820 22,1045-1048,1052,1796-1797,1800,1808
+src/types.ts
+  s_7697fb5e3ced65::t_1a39b0a370f66f 7
+src/types/tools.ts
+  s_7697fb5e3ced65::t_6bfdbfd759f364 34-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "baf1b12d4fee7e795bb8d2137ba2509f89835943",
+  "prompts": {},
+  "sessions": {
+    "s_7697fb5e3ced65": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a03465-72fe-7bb0-b95f-b5f4262c5d7c",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}

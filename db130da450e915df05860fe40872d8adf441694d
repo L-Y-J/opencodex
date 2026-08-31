@@ -1,0 +1,19 @@
+src/adapters/anthropic.ts
+  s_7697fb5e3ced65::t_d58d87faf361d3 30,522-526,935-936,938,945,961
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "db130da450e915df05860fe40872d8adf441694d",
+  "prompts": {},
+  "sessions": {
+    "s_7697fb5e3ced65": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a03465-72fe-7bb0-b95f-b5f4262c5d7c",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+tests/responses-undeclared-tool-guard.test.ts
+  s_7697fb5e3ced65::t_2f5a0267ced3c8 1250-1271
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "e82b142b9c4886f30f1976f128c411a4bad7ce5d",
+  "prompts": {},
+  "sessions": {
+    "s_7697fb5e3ced65": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a03465-72fe-7bb0-b95f-b5f4262c5d7c",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}
