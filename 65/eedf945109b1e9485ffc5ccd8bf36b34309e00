@@ -1,0 +1,19 @@
+tests/openai-internal-request-metadata.test.ts
+  s_a2870eecaef427::t_47bf0c61417096 1-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "65eedf945109b1e9485ffc5ccd8bf36b34309e00",
+  "prompts": {},
+  "sessions": {
+    "s_a2870eecaef427": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a055c8-9a36-7db2-b8b8-5f62990e9335",
+        "model": "kimi-k3"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}
