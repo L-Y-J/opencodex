@@ -1,0 +1,41 @@
+tests/responses-reasoning-ciphertext-combo.test.ts
+  s_44c8faea30e9ba::t_bca9df168e733a 132-136,203,214-218
+  s_44c8faea30e9ba::t_ec922c64fc9c14 3-7,14-15,40-67,121-131,137-143,145-151,183-202,204-213
+  s_44c8faea30e9ba::t_acf02243cdfc62 1-2,8-13,16-39,68-120,144,152-182,219-220
+src/server/responses/core.ts
+  s_44c8faea30e9ba::t_adb5df44fd0946 2681,2702
+  s_9c2f10f23a7246::t_65df20711a2825 2697-2701
+  s_44c8faea30e9ba::t_ea304f91f3c7c1 326,2682-2696
+  s_9c2f10f23a7246::t_b5e6f30181e544 2666-2676
+  s_9c2f10f23a7246::t_4c23dedadfadd8 2678-2680,2703
+src/server/responses/orphan-tool-output-repair.ts
+  s_9c2f10f23a7246::t_bdbe29a7bc16ba 1-15,20-64
+  s_44c8faea30e9ba::t_7932b72af5932c 16-19,74-84,98-119
+  s_9c2f10f23a7246::t_4f7696b44fa609 65-68,72,85-97,120
+  s_9c2f10f23a7246::t_5131b2e55cc400 73
+  s_44c8faea30e9ba::t_9f95a7df8904b8 69-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "9269dfef3c1586bfce2805df988cb2eb4d95471d",
+  "prompts": {},
+  "sessions": {
+    "s_44c8faea30e9ba": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a06625-9942-710a-a355-acad67498291",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    },
+    "s_9c2f10f23a7246": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a057ae-3cf8-7685-8837-5d5d137f0fa5",
+        "model": "kimi-k3"
+      },
+      "human_author": "liyongjie.103 <liyongjie.103@jd.com>"
+    }
+  }
+}
