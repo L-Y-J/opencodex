@@ -323,6 +323,7 @@ import type { EffectiveSubagentRoster, SpawnAgentSurface } from "../../codex/cat
 import { buildToolBridgeMaps, collabSurface, injectDeveloperMessage, multiAgentGuidanceText } from "./collaboration";
 import { mapCodexAuthContextErrorToResponse, nativeMainRefreshFailureResponse } from "./codex-auth-error";
 import { hasUnreadableEncryptedAgentTask, looksLikeBackendCiphertext, sanitizeEncryptedContentInPlace } from "./encrypted-payload";
+import { sanitizeOrphanFunctionCallOutputsInPlace, stripForeignReasoningEncryptedContentInPlace, destinationAcceptsOpenAiReasoningCiphertext } from "./orphan-tool-output-repair";
 import { fetchWithHeaderTimeout, providerFetch, safeHostLabel, safeOriginLabel, storedPoolReplayDispatchNotifier } from "./fetch-helpers";
 import { classifyTransportFailureKind, transportErrorCode } from "../../lib/upstream-reachability";
 import {
@@ -2659,6 +2660,46 @@ async function handleResponsesInner(
     if (rewritten > 0)
       console.warn(
         `[opencodex] rewrote ${rewritten} plaintext encrypted_content part(s) to input_text (spawn-message compatibility)`,
+      );
+  }
+
+  // TEMP PATCH (codex#41799): codex_app tool outputs (automation_update,
+  // send_message_to_thread) arrive as function_call_output without call_id and
+  // strict Responses providers 400 on them. Convert to plain user messages on
+  // the RAW body BEFORE parsing, same contract as the sanitize block above.
+  {
+    const rewritten = sanitizeOrphanFunctionCallOutputsInPlace(
+      (body as { input?: unknown } | undefined)?.input,
+    );
+    if (rewritten > 0)
+      console.warn(
+        `[opencodex] converted ${rewritten} orphan function_call_output item(s) without call_id to user message(s) (codex#41799 workaround)`,
+      );
+  }
+
+  // TEMP PATCH: reasoning encrypted_content is bound to the provider/key that
+  // produced it; replaying it across providers 400s upstream (invalid_request_error
+  // / invalid_encrypted_content) and surfaces as a bare adapter_eof. Strip it only
+  // when the routed destination cannot decrypt the OpenAI-bound ciphertext — i.e.
+  // every key-auth gateway (combo/joy-openai -> llm-gw.jd.local and the like).
+  // Canonical ChatGPT forward keeps the blob so prompt caching / reasoning
+  // fidelity is preserved. Originally gated on `!options.comboAttempt`, but combo
+  // children carry no per-item route provenance and Codex Desktop replays
+  // OpenAI-keyed reasoning blobs through combo targets — observed 2026-09-03:
+  // upstream 400 "The encrypted content ... could not be verified". Stripping
+  // keeps id/summary; non-canonical upstream accepts reasoning without
+  // encrypted_content (verified against llm-gw.jd.local).
+  const destinationAcceptsCodexReasoningCiphertext = destinationAcceptsOpenAiReasoningCiphertext(
+    (body as { model?: unknown } | null)?.model,
+    config,
+  );
+  if (!destinationAcceptsCodexReasoningCiphertext) {
+    const stripped = stripForeignReasoningEncryptedContentInPlace(
+      (body as { input?: unknown } | undefined)?.input,
+    );
+    if (stripped > 0)
+      console.warn(
+        `[opencodex] stripped encrypted_content from ${stripped} reasoning item(s) (cross-provider replay workaround)`,
       );
   }
 
