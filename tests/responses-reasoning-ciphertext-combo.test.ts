@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import type { OcxConfig } from "../src/types";
 import {
   destinationAcceptsOpenAiReasoningCiphertext,
+  sanitizeOrphanFunctionCallOutputsInPlace,
   stripForeignReasoningEncryptedContentInPlace,
 } from "../src/server/responses/orphan-tool-output-repair";
 import { codexHeaders, FERNET_TASK, originalFetch, post } from "./helpers/agent-task-recovery";
@@ -121,6 +122,26 @@ describe("stripForeignReasoningEncryptedContentInPlace", () => {
   });
 });
 
+describe("sanitizeOrphanFunctionCallOutputsInPlace", () => {
+  test("converts an output with no call_id into a user message", () => {
+    const input: unknown[] = [{
+      type: "function_call_output",
+      name: "automation_update",
+      output: "status updated",
+    }];
+
+    expect(sanitizeOrphanFunctionCallOutputsInPlace(input)).toBe(1);
+    expect(input).toEqual([{
+      type: "message",
+      role: "user",
+      content: [{
+        type: "input_text",
+        text: expect.stringContaining("status updated"),
+      }],
+    }]);
+  });
+});
+
 describe("destinationAcceptsOpenAiReasoningCiphertext", () => {
   test("true for canonical ChatGPT forward models", () => {
     const config = canonicalOpenAiConfig();
@@ -180,6 +201,33 @@ describe("combo child request strips foreign reasoning ciphertext", () => {
       item => (item as { type?: string } | null)?.type === "message",
     ) as { content?: unknown[] } | undefined;
     expect(userMessage?.content).toEqual([{ type: "input_text", text: "hi" }]);
+  });
+});
+
+describe("combo child request repairs an orphan function output", () => {
+  test("a key-auth combo upstream never receives function_call_output without call_id", async () => {
+    const forwardedBodies: string[] = [];
+    globalThis.fetch = (async (input, init) => {
+      if (String(input).includes("responses-upstream.test")) {
+        forwardedBodies.push(typeof init?.body === "string" ? init.body : "");
+      }
+      return completedResponse();
+    }) as typeof fetch;
+
+    const response = await post(comboResponsesConfig(), "combo/routed", [{
+      type: "function_call_output",
+      name: "automation_update",
+      output: "status updated",
+    }]);
+    expect(response.status).toBe(200);
+
+    const input = (JSON.parse(forwardedBodies[0]!) as { input?: unknown[] }).input ?? [];
+    expect(input.some(item => (item as { type?: string }).type === "function_call_output")).toBe(false);
+    expect(input).toContainEqual({
+      type: "message",
+      role: "user",
+      content: [{ type: "input_text", text: expect.stringContaining("status updated") }],
+    });
   });
 });
 
