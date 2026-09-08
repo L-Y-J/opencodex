@@ -1,0 +1,23 @@
+src/server/responses/orphan-tool-output-repair.ts
+  s_9c2f10f23a7246::t_4f7696b44fa609 65-68,72,85-97,120
+  s_44c8faea30e9ba::t_9f95a7df8904b8 69-71
+  s_44c8faea30e9ba::t_7932b72af5932c 16-19,74-84,98-119
+  s_9c2f10f23a7246::t_5131b2e55cc400 73
+  s_9c2f10f23a7246::t_bdbe29a7bc16ba 1-15,20-64
+tests/responses-reasoning-ciphertext-combo.test.ts
+  s_44c8faea30e9ba::t_acf02243cdfc62 1-2,8-13,16-39,68-120,144,152-182,219-220
+  s_44c8faea30e9ba::t_bca9df168e733a 132-136,203,214-218
+  s_44c8faea30e9ba::t_ec922c64fc9c14 3-7,14-15,40-67,121-131,137-143,145-151,183-202,204-213
+src/server/responses/core.ts
+  s_9c2f10f23a7246::t_4c23dedadfadd8 929-945,962,1451-1452,1459-1464,2575-2580,2743,2806-2808,2831,4056-4097
+  s_9c2f10f23a7246::t_65df20711a2825 2825-2829,3774-3778
+  s_9c2f10f23a7246::t_b5e6f30181e544 2794-2804
+  s_44c8faea30e9ba::t_ea304f91f3c7c1 345,2810-2824
+  s_44c8faea30e9ba::t_adb5df44fd0946 2809,2830
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.7",
+  "base_commit_sha": "5a7007f0d65f5e034d5c89ce46227380ce2e6c53",
+  "prompts": {}
+}
